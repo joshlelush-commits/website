@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lelush X — Photography &amp; Videography, Nairobi</title>
+<meta name="description" content="Lelush X — Photography, videography, corporate events, weddings, commercial and social media marketing, based in Nairobi.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg-outer:#0a0705;
+    --ink:#0e0c0a;
+    --ink-2:#151210;
+    --ink-3:#1c1815;
+    --line:rgba(245,241,234,0.10);
+    --line-soft:rgba(245,241,234,0.06);
+    --text:#F5F1EA;
+    --muted:#B2A99D;
+    --orange:#FF5B26;
+    --orange-deep:#C42B0E;
+    --orange-pale:#FFB48A;
+    --display:'Space Grotesk', sans-serif;
+    --sans:'Inter', sans-serif;
+    --radius-lg:28px;
+    --radius-md:18px;
+    --radius-sm:10px;
+  }
+
+  *{ box-sizing:border-box; margin:0; padding:0; }
+  html{ scroll-behavior:smooth; }
+  body{
+    background:radial-gradient(ellipse 1200px 700px at 50% -10%, #2b1206 0%, var(--bg-outer) 55%);
+    font-family:var(--sans);
+    color:var(--text);
+    padding:36px 20px;
+    -webkit-font-smoothing:antialiased;
+  }
+  @media (max-width:640px){ body{ padding:14px 10px; } }
+
+  a{ color:inherit; text-decoration:none; }
+  img{ max-width:100%; display:block; }
+  ul{ list-style:none; }
+
+  .frame{
+    max-width:1300px;
+    margin:0 auto;
+    background:var(--ink);
+    border-radius:var(--radius-lg);
+    overflow:hidden;
+    box-shadow:0 60px 120px rgba(0,0,0,0.55);
+  }
+
+  .wrap{ max-width:1180px; margin:0 auto; padding:0 44px; }
+  @media (max-width:640px){ .wrap{ padding:0 22px; } }
+
+  .label{
+    font-family:var(--sans); font-size:11px; letter-spacing:.16em; text-transform:uppercase;
+    color:var(--orange); font-weight:600;
+  }
+  .label.muted{ color:var(--muted); }
+
+  /* ===== HERO ===== */
+  .hero{
+    position:relative;
+    background:linear-gradient(135deg, #FF8A4C 0%, #FF5B26 38%, #C42B0E 72%, #6E1204 100%);
+    padding:34px 44px 0;
+    overflow:hidden;
+  }
+  @media (max-width:640px){ .hero{ padding:24px 22px 0; } }
+
+  .nav-inner{
+    display:flex; align-items:center; justify-content:space-between;
+    padding-bottom:26px; position:relative; z-index:5;
+  }
+  .mark{ font-family:var(--display); font-weight:700; font-size:20px; color:#fff; }
+  nav.links{ display:flex; gap:30px; }
+  nav.links a{ font-size:13px; color:rgba(255,255,255,0.85); letter-spacing:.02em; }
+  nav.links a:hover{ color:#fff; }
+  .pill{
+    display:inline-flex; align-items:center; gap:10px;
+    background:#fff; color:#1a1613; font-size:13px; font-weight:500;
+    padding:9px 8px 9px 18px; border-radius:999px;
+  }
+  .pill .arrow{
+    width:26px; height:26px; border-radius:50%; background:var(--orange); color:#fff;
+    display:flex; align-items:center; justify-content:center; font-size:13px;
+  }
+  .burger{ display:none; background:rgba(255,255,255,0.15); color:#fff; border:none; padding:9px 16px; border-radius:999px; font-family:var(--sans); font-size:13px; }
+  @media (max-width:780px){ nav.links{ display:none; } .burger{ display:inline-block; } }
+  .mnav{ display:none; flex-direction:column; padding-bottom:20px; }
+  .mnav.open{ display:flex; }
+  .mnav a{ padding:12px 0; border-top:1px solid rgba(255,255,255,0.15); color:#fff; font-size:14px; }
+
+  .hero-body{
+    position:relative;
+    display:grid;
+    grid-template-columns:1.2fr 0.9fr;
+    gap:20px;
+    align-items:start;
+    padding-bottom:56px;
+  }
+  @media (max-width:900px){ .hero-body{ grid-template-columns:1fr; } }
+
+  .hey{ font-size:15px; color:rgba(255,255,255,0.9); margin-bottom:14px; font-weight:500; }
+  .headline{
+    font-family:var(--display); font-weight:700; color:#fff;
+    font-size:clamp(40px, 7vw, 78px); line-height:0.98; letter-spacing:-0.01em;
+  }
+  .hero-sub{
+    max-width:34ch; margin-top:26px; padding-left:22px; border-left:2px solid rgba(255,255,255,0.5);
+  }
+  .hero-sub b{ display:block; font-family:var(--display); font-size:18px; color:#fff; margin-bottom:8px; font-weight:600; }
+  .hero-sub p{ font-size:13.5px; color:rgba(255,255,255,0.82); line-height:1.6; }
+
+  .hero-visual{
+    position:relative;
+    align-self:stretch;
+    min-height:340px;
+    border-radius:var(--radius-md);
+    overflow:hidden;
+  }
+  .hero-visual img{
+    width:100%; height:100%; object-fit:cover; object-position:center 25%;
+    filter:grayscale(1) contrast(1.15) brightness(0.95);
+    mix-blend-mode:luminosity;
+  }
+  .hero-visual::after{
+    content:''; position:absolute; inset:0;
+    background:linear-gradient(160deg, rgba(255,138,76,0.55), rgba(196,43,14,0.65));
+    mix-blend-mode:multiply;
+  }
+  @media (max-width:900px){ .hero-visual{ min-height:220px; } }
+
+  .chip-row{
+    position:relative; z-index:2;
+    display:grid; grid-template-columns:repeat(4,1fr);
+    border-top:1px solid rgba(255,255,255,0.25);
+    padding:22px 0 30px;
+  }
+  .chip{ padding:0 20px; border-left:1px solid rgba(255,255,255,0.25); }
+  .chip:first-child{ border-left:none; padding-left:0; }
+  .chip .cnum{ font-size:11px; color:rgba(255,255,255,0.7); letter-spacing:.08em; }
+  .chip .cname{ font-family:var(--display); font-weight:600; color:#fff; font-size:15px; margin-top:4px; }
+  @media (max-width:780px){
+    .chip-row{ grid-template-columns:repeat(2,1fr); row-gap:18px; }
+    .chip:nth-child(3){ border-left:none; padding-left:0; }
+  }
+
+  /* ===== TRUST STRIP ===== */
+  .trust{
+    background:var(--ink);
+    padding:34px 44px;
+    display:flex; align-items:center; justify-content:space-between; gap:30px; flex-wrap:wrap;
+    border-bottom:1px solid var(--line);
+  }
+  .trust-label{ font-size:12.5px; color:var(--muted); max-width:16ch; line-height:1.5; }
+  .trust-items{ display:flex; gap:34px; flex-wrap:wrap; }
+  .trust-item{ display:flex; align-items:center; gap:10px; font-size:14px; color:var(--text); font-weight:500; }
+  .trust-item .dot{ width:9px; height:9px; border-radius:50%; border:2px solid var(--orange); }
+
+  /* ===== BEHIND THE LENS ===== */
+  .lens{ background:var(--ink-2); padding:100px 44px; border-bottom:1px solid var(--line); }
+  @media (max-width:640px){ .lens{ padding:70px 22px; } }
+  .lens-top{ display:grid; grid-template-columns:1.1fr 0.9fr; gap:50px; align-items:end; margin-bottom:56px; }
+  @media (max-width:860px){ .lens-top{ grid-template-columns:1fr; } }
+  .lens-title{ font-family:var(--display); font-weight:700; font-size:clamp(32px,5vw,54px); line-height:1.05; margin-top:14px; }
+  .lens-copy p{ color:var(--muted); font-size:14.5px; line-height:1.7; max-width:48ch; }
+  .lens-cta{ display:flex; align-items:center; gap:18px; margin-top:22px; flex-wrap:wrap; }
+  .lens-cta .txt{ font-size:12.5px; color:var(--muted); line-height:1.5; }
+  .lens-cta .btn{
+    background:var(--orange); color:#fff; padding:12px 8px 12px 20px; border-radius:999px;
+    display:inline-flex; align-items:center; gap:12px; font-size:13.5px; font-weight:500;
+  }
+  .lens-cta .btn .arrow{ width:26px; height:26px; border-radius:50%; background:rgba(255,255,255,0.25); display:flex; align-items:center; justify-content:center; font-size:13px; }
+
+  .lens-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:20px; }
+  @media (max-width:780px){ .lens-grid{ grid-template-columns:1fr; } }
+  .lens-tile{
+    aspect-ratio:4/5; border-radius:var(--radius-md); overflow:hidden; position:relative;
+    background:linear-gradient(160deg,#3a332c,#1c1815);
+  }
+  .lens-tile img{ width:100%; height:100%; object-fit:cover; filter:grayscale(1) contrast(1.1); }
+  .lens-tile .cap{
+    position:absolute; left:0; right:0; bottom:0; padding:16px;
+    background:linear-gradient(0deg, rgba(0,0,0,0.65), transparent 75%);
+    font-size:11.5px; letter-spacing:.06em; text-transform:uppercase; color:var(--orange-pale);
+  }
+
+  /* ===== SECTION HEAD (shared) ===== */
+  .sec-head{ display:flex; align-items:baseline; justify-content:space-between; gap:20px; flex-wrap:wrap; margin-bottom:44px; }
+  .sec-title{ font-family:var(--display); font-weight:700; font-size:clamp(30px,4.4vw,48px); letter-spacing:-0.01em; }
+  .sec-title i{ font-style:normal; color:var(--orange); }
+
+  /* ===== SERVICES ===== */
+  .services{ background:var(--ink); padding:100px 0; border-bottom:1px solid var(--line); }
+  .toc{ border-top:1px solid var(--line); }
+  .toc-row{
+    display:grid; grid-template-columns:56px 1fr auto; gap:26px; align-items:start;
+    padding:32px 0; border-bottom:1px solid var(--line);
+    transition:background .25s ease, padding-left .25s ease;
+  }
+  .toc-row:hover{ background:var(--ink-2); padding-left:16px; }
+  .toc-num{ font-family:var(--display); color:var(--orange); font-size:16px; padding-top:4px; font-weight:600; }
+  .toc-main h3{ font-family:var(--display); font-weight:600; font-size:clamp(19px,2.2vw,25px); margin-bottom:8px; }
+  .toc-main > p{ color:var(--muted); font-size:14px; max-width:60ch; line-height:1.6; }
+  .toc-leader{ font-size:13px; color:var(--muted); white-space:nowrap; padding-top:6px; }
+
+  .inc-wrap{ max-height:0; opacity:0; overflow:hidden; transition:max-height .4s ease, opacity .3s ease, margin-top .4s ease; margin-top:0; }
+  .toc-row:hover .inc-wrap{ max-height:420px; opacity:1; margin-top:16px; }
+  .inc-label{ display:block; font-size:10.5px; letter-spacing:.14em; text-transform:uppercase; color:var(--orange); margin-bottom:10px; font-weight:600; }
+  .inc-list{ display:grid; grid-template-columns:repeat(3, minmax(140px,1fr)); gap:8px 22px; }
+  .inc-list li{ font-size:13.5px; color:var(--muted); padding-left:14px; position:relative; line-height:1.5; }
+  .inc-list li::before{ content:'—'; position:absolute; left:0; color:var(--orange); }
+  @media (max-width:900px){ .inc-list{ grid-template-columns:repeat(2,1fr); } }
+  @media (max-width:640px){
+    .toc-row{ grid-template-columns:36px 1fr; }
+    .toc-leader{ display:none; }
+    .inc-list{ grid-template-columns:1fr 1fr; }
+    .inc-wrap{ max-height:none; opacity:1; margin-top:16px; }
+  }
+
+  /* ===== PORTFOLIO ===== */
+  .portfolio{ background:var(--ink-2); padding:100px 0; border-bottom:1px solid var(--line); }
+  .filters{ display:flex; gap:10px; flex-wrap:wrap; margin-bottom:40px; }
+  .filter-btn{
+    font-size:12.5px; letter-spacing:.03em; border:1px solid var(--line); padding:9px 18px; border-radius:999px;
+    background:transparent; color:var(--muted); font-family:var(--sans); cursor:pointer; transition:all .2s ease;
+  }
+  .filter-btn.active, .filter-btn:hover{ border-color:var(--orange); color:#fff; background:rgba(255,91,38,0.14); }
+
+  .grid{ display:grid; grid-template-columns:repeat(6,1fr); gap:18px; }
+  .card{
+    position:relative; border-radius:var(--radius-md); overflow:hidden; aspect-ratio:4/5;
+    background:linear-gradient(160deg, #3a332c, #201b16);
+    display:flex; align-items:flex-end; grid-column:span 2; transition:transform .3s ease;
+  }
+  .card.wide{ grid-column:span 3; aspect-ratio:16/11; }
+  .card:hover{ transform:translateY(-4px); }
+  .card .tex{ position:absolute; inset:0; background:repeating-linear-gradient(45deg, rgba(255,255,255,0.04) 0 2px, transparent 2px 16px); }
+  .card .info{ position:relative; z-index:2; width:100%; padding:16px; display:flex; justify-content:space-between; align-items:flex-end; background:linear-gradient(0deg, rgba(0,0,0,0.7), transparent 70%); }
+  .card .info .t b{ display:block; font-family:var(--display); font-size:16px; font-weight:600; }
+  .card .info .t small{ font-size:10.5px; letter-spacing:.1em; text-transform:uppercase; color:var(--orange-pale); }
+  .card .plus{ width:30px; height:30px; border:1px solid rgba(255,255,255,0.4); border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:14px; }
+  @media (max-width:900px){ .grid{ grid-template-columns:repeat(2,1fr); } .card, .card.wide{ grid-column:span 1; aspect-ratio:4/5; } }
+  .swap-note{ margin-top:26px; font-size:12.5px; color:var(--muted); }
+  .swap-note b{ color:var(--orange); }
+
+  /* ===== ABOUT ===== */
+  .about{ background:var(--ink); padding:100px 0; border-bottom:1px solid var(--line); }
+  .about-grid{ display:grid; grid-template-columns:0.85fr 1.15fr; gap:60px; align-items:center; }
+  @media (max-width:860px){ .about-grid{ grid-template-columns:1fr; } }
+  .about-frame{
+    aspect-ratio:4/5; border-radius:var(--radius-md); background:linear-gradient(160deg,#3a332c,#1c1815);
+    display:flex; align-items:center; justify-content:center; font-size:13px; color:var(--muted); text-align:center; padding:20px;
+  }
+  .about-copy p{ color:var(--muted); font-size:15.5px; line-height:1.8; margin-bottom:18px; max-width:56ch; }
+  .about-copy .drop{ font-family:var(--display); font-size:60px; float:left; line-height:0.8; padding-right:10px; padding-top:6px; color:var(--orange); font-weight:700; }
+  .stat-row{ display:flex; gap:44px; margin-top:34px; flex-wrap:wrap; }
+  .stat b{ font-family:var(--display); font-size:28px; display:block; color:#fff; }
+  .stat span{ font-size:12px; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); }
+
+  /* ===== NOTES ===== */
+  .notes{ background:var(--ink-2); padding:100px 0; border-bottom:1px solid var(--line); }
+  .notes-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:22px; }
+  @media (max-width:860px){ .notes-grid{ grid-template-columns:1fr; } }
+  .note-card{ background:var(--ink-3); border:1px solid var(--line); border-radius:var(--radius-md); padding:30px; }
+  .note-card .qmark{ font-family:var(--display); font-size:36px; color:var(--orange); line-height:1; margin-bottom:10px; }
+  .note-card p{ font-size:14.5px; color:var(--muted); line-height:1.7; min-height:80px; }
+  .note-card .who{ margin-top:18px; font-size:12px; letter-spacing:.05em; text-transform:uppercase; color:var(--muted); border-top:1px solid var(--line); padding-top:14px; }
+
+  /* ===== BOOKING ===== */
+  .booking{ background:var(--ink); padding:100px 0; border-bottom:1px solid var(--line); }
+  .booking-grid{ display:grid; grid-template-columns:0.85fr 1.15fr; gap:24px; align-items:start; }
+  @media (max-width:900px){ .booking-grid{ grid-template-columns:1fr; } }
+
+  .rate-card{ border:1px solid var(--line); border-radius:var(--radius-md); background:var(--ink-2); padding:30px; position:sticky; top:36px; }
+  .rate-list{ margin-top:20px; }
+  .rate-row{ display:flex; justify-content:space-between; align-items:baseline; padding:14px 0; border-bottom:1px solid var(--line-soft); }
+  .rate-row:last-child{ border-bottom:none; }
+  .rate-row .rn{ font-family:var(--display); font-size:15px; }
+  .rate-row .rp{ color:var(--orange); font-size:14px; white-space:nowrap; }
+  .rate-note{ margin-top:20px; font-size:12px; color:var(--muted); line-height:1.6; }
+  .rate-note b{ color:var(--orange); }
+
+  .booking-form{ border:1px solid var(--line); border-radius:var(--radius-md); background:var(--ink-2); padding:34px; display:flex; flex-direction:column; gap:20px; }
+  .f-row{ display:flex; flex-direction:column; gap:8px; }
+  .f-row.two{ display:grid; grid-template-columns:1fr 1fr; gap:20px; }
+  @media (max-width:520px){ .f-row.two{ grid-template-columns:1fr; } }
+  .booking-form input, .booking-form select, .booking-form textarea{
+    font-family:var(--sans); font-size:14.5px; color:var(--text);
+    border:none; border-bottom:1px solid var(--line); background:transparent; padding:10px 2px; outline:none; resize:vertical;
+  }
+  .booking-form select option{ background:var(--ink-2); color:var(--text); }
+  .booking-form input::placeholder, .booking-form textarea::placeholder{ color:#665f56; }
+  .booking-form input:focus, .booking-form select:focus, .booking-form textarea:focus{ border-color:var(--orange); }
+  .quote-line{ display:flex; justify-content:space-between; align-items:center; padding:16px 0; border-top:1px solid var(--line); border-bottom:1px solid var(--line); margin-top:4px; }
+  .quote-amount{ font-family:var(--display); font-size:20px; color:var(--orange); }
+  .submit-btn{
+    width:100%; justify-content:center; border:none; cursor:pointer; font-family:var(--sans);
+    background:var(--orange); color:#fff; padding:15px; border-radius:999px; font-size:14px; font-weight:500;
+    display:flex; align-items:center; gap:10px;
+  }
+  .submit-btn:hover{ background:var(--orange-deep); }
+  .form-hint{ font-size:12px; color:var(--muted); text-align:center; }
+
+  /* ===== CONTACT ===== */
+  .contact{ background:var(--ink-2); padding:100px 0 60px; }
+  .contact-inner{ display:grid; grid-template-columns:1.2fr 1fr; gap:60px; }
+  @media (max-width:860px){ .contact-inner{ grid-template-columns:1fr; } }
+  .contact-title{ font-family:var(--display); font-weight:700; font-size:clamp(36px,6vw,66px); line-height:1.02; }
+  .contact-title i{ font-style:normal; color:var(--orange); }
+  .contact-copy{ margin-top:20px; color:var(--muted); font-size:15px; max-width:50ch; line-height:1.7; }
+  .contact-cta{
+    display:inline-flex; align-items:center; gap:12px; margin-top:28px; padding:9px 8px 9px 22px;
+    background:#fff; color:#1a1613; font-size:14px; font-weight:500; border-radius:999px;
+  }
+  .contact-cta .arrow{ width:28px; height:28px; border-radius:50%; background:var(--orange); color:#fff; display:flex; align-items:center; justify-content:center; font-size:13px; }
+  .contact-cta:hover{ background:var(--orange-pale); }
+
+  .contact-card{ border:1px solid var(--line); border-radius:var(--radius-md); background:var(--ink-3); padding:32px; }
+  .cline{ display:flex; justify-content:space-between; padding:16px 0; border-bottom:1px solid var(--line-soft); font-size:14.5px; }
+  .cline:last-child{ border-bottom:none; }
+  .cline .k{ color:var(--muted); text-transform:uppercase; font-size:11.5px; letter-spacing:.1em; }
+  .cline a:hover{ color:var(--orange); }
+
+  footer{ border-top:1px solid var(--line); padding:26px 44px 40px; }
+  .foot-row{ display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; }
+  .foot-row p{ font-size:12px; color:var(--muted); }
+
+  @media (prefers-reduced-motion: reduce){ html{ scroll-behavior:auto; } *{ transition:none !important; } }
+</style>
+</head>
+<body>
+<div class="frame">
+
+  <section class="hero" id="top">
+    <div class="nav-inner">
+      <a href="#top" class="mark">Lelush X</a>
+      <nav class="links">
+        <a href="#work">Work</a>
+        <a href="#services">Services</a>
+        <a href="#about">About</a>
+        <a href="#booking">Book</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <a href="#booking" class="pill">Get in touch <span class="arrow">→</span></a>
+      <button class="burger" id="burgerBtn">Menu</button>
+    </div>
+    <div class="mnav" id="mNav">
+      <a href="#work">Work</a>
+      <a href="#services">Services</a>
+      <a href="#about">About</a>
+      <a href="#booking">Book</a>
+      <a href="#contact">Contact</a>
+    </div>
+
+    <div class="hero-body">
+      <div>
+        <div class="hey">Hey, we're</div>
+        <h1 class="headline">Photography<br>&amp; Video.</h1>
+      </div>
+      <div class="hero-sub">
+        <b>Great photos shouldn't need an explanation.</b>
+        <p>From boardrooms to bridal aisles, we shoot the version of the day that's actually worth keeping.</p>
+      </div>
+    </div>
+
+    <div class="hero-visual" style="margin-bottom:0;">
+      <img src="assets/cover-story.jpg" alt="Lelush X on assignment, covering a conference in Nairobi">
+    </div>
+
+    <div class="chip-row">
+      <div class="chip"><div class="cnum">#01</div><div class="cname">Photography</div></div>
+      <div class="chip"><div class="cnum">#02</div><div class="cname">Videography</div></div>
+      <div class="chip"><div class="cnum">#03</div><div class="cname">Events</div></div>
+      <div class="chip"><div class="cnum">#04</div><div class="cname">Corporate</div></div>
+    </div>
+  </section>
+
+  <div class="trust">
+    <div class="trust-label">Who we shoot for, week to week</div>
+    <div class="trust-items">
+      <div class="trust-item"><span class="dot"></span> Nairobi SMEs</div>
+      <div class="trust-item"><span class="dot"></span> NGOs</div>
+      <div class="trust-item"><span class="dot"></span> Corporates</div>
+      <div class="trust-item"><span class="dot"></span> Private Clients</div>
+    </div>
+  </div>
+
+  <section class="lens">
+    <div class="wrap">
+      <div class="lens-top">
+        <div>
+          <span class="label">Behind the Lens</span>
+          <h2 class="lens-title">Capturing Moments That Actually Matter</h2>
+        </div>
+        <div class="lens-copy">
+          <p>We're a Nairobi-based studio focused on honest, well-lit coverage — the shot that shows what really happened in the room, not a staged version of it.</p>
+          <div class="lens-cta">
+            <span class="txt">Let's build something<br>worth remembering</span>
+            <a href="#booking" class="btn">Get in touch <span class="arrow">→</span></a>
+          </div>
+        </div>
+      </div>
+
+      <div class="lens-grid">
+        <div class="lens-tile">
+          <img src="assets/cover-story.jpg" alt="Corporate event coverage, Nairobi">
+          <div class="cap">Corporate — Conference Coverage</div>
+        </div>
+        <div class="lens-tile"><div class="cap">Add a portfolio photo here</div></div>
+        <div class="lens-tile"><div class="cap">Add a portfolio photo here</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="services" id="services">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 class="sec-title">Table of <i>Services</i></h2>
+        <span class="label muted">Six disciplines, one crew</span>
+      </div>
+      <div class="toc">
+        <div class="toc-row">
+          <div class="toc-num">01</div>
+          <div class="toc-main">
+            <h3>Photography</h3>
+            <p>Professional photography that captures moments with creativity and precision.</p>
+            <div class="inc-wrap">
+              <span class="inc-label">Includes</span>
+              <ul class="inc-list">
+                <li>Portrait Photography</li>
+                <li>Corporate Photography</li>
+                <li>Product Photography</li>
+                <li>Real Estate Photography</li>
+                <li>Lifestyle Photography</li>
+                <li>Brand Photography</li>
+              </ul>
+            </div>
+          </div>
+          <div class="toc-leader">Book a session</div>
+        </div>
+
+        <div class="toc-row">
+          <div class="toc-num">02</div>
+          <div class="toc-main">
+            <h3>Videography</h3>
+            <p>High-quality video production for businesses, brands, and special occasions.</p>
+            <div class="inc-wrap">
+              <span class="inc-label">Includes</span>
+              <ul class="inc-list">
+                <li>Promotional Videos</li>
+                <li>Corporate Videos</li>
+                <li>Brand Storytelling</li>
+                <li>Drone Videography</li>
+                <li>Event Highlights</li>
+                <li>Video Editing</li>
+              </ul>
+            </div>
+          </div>
+          <div class="toc-leader">See reel</div>
+        </div>
+
+        <div class="toc-row">
+          <div class="toc-num">03</div>
+          <div class="toc-main">
+            <h3>Events</h3>
+            <p>Capturing life's most memorable celebrations and occasions with stunning photography and cinematic videography.</p>
+            <div class="inc-wrap">
+              <span class="inc-label">Includes</span>
+              <ul class="inc-list">
+                <li>Weddings</li>
+                <li>Engagements</li>
+                <li>Bridal Showers</li>
+                <li>Birthday Celebrations</li>
+                <li>Baby Showers</li>
+                <li>Graduation Ceremonies</li>
+                <li>Anniversaries</li>
+                <li>Concerts &amp; Festivals</li>
+                <li>Religious Ceremonies</li>
+                <li>Family Gatherings</li>
+                <li>Private Parties</li>
+              </ul>
+            </div>
+          </div>
+          <div class="toc-leader">Check dates</div>
+        </div>
+
+        <div class="toc-row">
+          <div class="toc-num">04</div>
+          <div class="toc-main">
+            <h3>Corporate Events</h3>
+            <p>Professional media coverage for business and organizational events.</p>
+            <div class="inc-wrap">
+              <span class="inc-label">Includes</span>
+              <ul class="inc-list">
+                <li>Conferences</li>
+                <li>Seminars</li>
+                <li>Product Launches</li>
+                <li>Award Ceremonies</li>
+                <li>Corporate Galas</li>
+                <li>Team Building Activities</li>
+                <li>Annual General Meetings (AGMs)</li>
+                <li>Networking Events</li>
+                <li>Live Event Coverage</li>
+              </ul>
+            </div>
+          </div>
+          <div class="toc-leader">Enquire</div>
+        </div>
+
+        <div class="toc-row">
+          <div class="toc-num">05</div>
+          <div class="toc-main">
+            <h3>Commercial Work</h3>
+            <p>Creative visual content designed to elevate brands and drive business growth.</p>
+            <div class="inc-wrap">
+              <span class="inc-label">Includes</span>
+              <ul class="inc-list">
+                <li>Commercial Photography</li>
+                <li>Commercial Videography</li>
+                <li>Product Photography</li>
+                <li>Product Videos</li>
+                <li>Advertising Campaigns</li>
+                <li>Brand Storytelling</li>
+                <li>Food &amp; Beverage Photography</li>
+                <li>Fashion &amp; Lifestyle Campaigns</li>
+                <li>Hospitality &amp; Tourism Content</li>
+                <li>Real Estate Marketing</li>
+                <li>Industrial &amp; Manufacturing Photography</li>
+                <li>Business Profile Videos</li>
+              </ul>
+            </div>
+          </div>
+          <div class="toc-leader">Get a quote</div>
+        </div>
+
+        <div class="toc-row">
+          <div class="toc-num">06</div>
+          <div class="toc-main">
+            <h3>Social Media Marketing</h3>
+            <p>Helping businesses grow through strategic content and digital marketing.</p>
+            <div class="inc-wrap">
+              <span class="inc-label">Includes</span>
+              <ul class="inc-list">
+                <li>Content Creation</li>
+                <li>Social Media Management</li>
+                <li>Brand Strategy</li>
+                <li>Facebook &amp; Instagram Advertising</li>
+                <li>TikTok &amp; YouTube Shorts</li>
+                <li>Content Planning</li>
+                <li>Graphic Design</li>
+                <li>Performance Analytics</li>
+              </ul>
+            </div>
+          </div>
+          <div class="toc-leader">Start a plan</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="portfolio" id="work">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 class="sec-title">Selected <i>Work</i></h2>
+        <span class="label muted">Filter by category</span>
+      </div>
+      <div class="filters">
+        <button class="filter-btn active" data-filter="all">All</button>
+        <button class="filter-btn" data-filter="weddings">Weddings</button>
+        <button class="filter-btn" data-filter="corporate">Corporate</button>
+        <button class="filter-btn" data-filter="commercial">Commercial</button>
+        <button class="filter-btn" data-filter="video">Video</button>
+      </div>
+      <div class="grid" id="grid">
+        <div class="card wide" data-cat="weddings"><div class="tex"></div><div class="info"><div class="t"><b>Amara &amp; Kevin</b><small>Wedding — Karen</small></div><div class="plus">+</div></div></div>
+        <div class="card" data-cat="corporate" style="background:none;"><img src="assets/corporate-01.jpg" alt="Team reviewing project data on a laptop, corporate site visit" style="width:100%;height:100%;object-fit:cover;position:absolute;inset:0;"><div class="info"><div class="t"><b>Site Review</b><small>Corporate</small></div><div class="plus">+</div></div></div>
+        <div class="card" data-cat="commercial"><div class="tex"></div><div class="info"><div class="t"><b>Nia Skincare</b><small>Commercial</small></div><div class="plus">+</div></div></div>
+        <div class="card" data-cat="video"><div class="tex"></div><div class="info"><div class="t"><b>Brand Film</b><small>Video</small></div><div class="plus">+</div></div></div>
+        <div class="card wide" data-cat="corporate" style="background:none;"><img src="assets/corporate-02.jpg" alt="Field technician on-site during a corporate installation project" style="width:100%;height:100%;object-fit:cover;position:absolute;inset:0;"><div class="info"><div class="t"><b>Field Operations</b><small>Corporate</small></div><div class="plus">+</div></div></div>
+        <div class="card" data-cat="corporate" style="background:none;"><img src="assets/corporate-03.jpg" alt="Site inspection with corporate partner team" style="width:100%;height:100%;object-fit:cover;position:absolute;inset:0;"><div class="info"><div class="t"><b>Partner Visit</b><small>Corporate</small></div><div class="plus">+</div></div></div>
+        <div class="card" data-cat="weddings"><div class="tex"></div><div class="info"><div class="t"><b>Wanjiru &amp; Sam</b><small>Wedding — Naivasha</small></div><div class="plus">+</div></div></div>
+        <div class="card" data-cat="commercial"><div class="tex"></div><div class="info"><div class="t"><b>Studio Editorial</b><small>Commercial</small></div><div class="plus">+</div></div></div>
+        <div class="card wide" data-cat="video"><div class="tex"></div><div class="info"><div class="t"><b>Reel Highlights</b><small>Video</small></div><div class="plus">+</div></div></div>
+      </div>
+      <p class="swap-note"><b>Note:</b> these tiles are placeholders — swap each background for your own image and this grid is ready to publish.</p>
+    </div>
+  </section>
+
+  <section class="about" id="about">
+    <div class="wrap about-grid">
+      <div class="about-frame">Portrait of Lelush X<br>— replace with your photo</div>
+      <div class="about-copy">
+        <span class="label muted">Behind the Lens</span>
+        <p style="margin-top:18px;"><span class="drop">L</span>elush X is a Nairobi-based photography and videography studio built around one idea: the best shot is the true one. Whether it's a wedding aisle, a boardroom or a product shelf, the brief is the same — show up, read the room, and come back with the version worth keeping.</p>
+        <p>Clients bring the moment. We bring the eye, the edit and, when it's needed, the strategy to keep the story going on social after the shoot wraps.</p>
+        <div class="stat-row">
+          <div class="stat"><b>06</b><span>Core services</span></div>
+          <div class="stat"><b>NBO</b><span>Based in Nairobi</span></div>
+          <div class="stat"><b>IG</b><span>@lelush.x</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="notes">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 class="sec-title">Client <i>Notes</i></h2>
+        <span class="label muted">Add real quotes as they come in</span>
+      </div>
+      <div class="notes-grid">
+        <div class="note-card"><div class="qmark">"</div><p>Placeholder — swap in a line from a happy client about the shoot day, the turnaround, or the final gallery.</p><div class="who">Add name, event type</div></div>
+        <div class="note-card"><div class="qmark">"</div><p>Placeholder — swap in a line about how the footage or photos were used after delivery.</p><div class="who">Add name, event type</div></div>
+        <div class="note-card"><div class="qmark">"</div><p>Placeholder — swap in a line about working with the Lelush X team on the day itself.</p><div class="who">Add name, event type</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="booking" id="booking">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 class="sec-title">The <i>Booking Sheet</i></h2>
+        <span class="label muted">Starting rates — final quote depends on scope</span>
+      </div>
+
+      <div class="booking-grid">
+        <div class="rate-card">
+          <span class="label muted">Rate Card</span>
+          <div class="rate-list" id="rateList"></div>
+          <p class="rate-note"><b>Placeholder rates</b> — replace the numbers in the RATES list near the bottom of this file with your real prices; the form updates automatically.</p>
+        </div>
+
+        <form class="booking-form" id="bookingForm">
+          <div class="f-row">
+            <label class="label muted" for="bf-name">Name</label>
+            <input type="text" id="bf-name" name="name" required placeholder="Your full name">
+          </div>
+          <div class="f-row two">
+            <div>
+              <label class="label muted" for="bf-email">Email</label>
+              <input type="email" id="bf-email" name="email" required placeholder="you@email.com">
+            </div>
+            <div>
+              <label class="label muted" for="bf-phone">Phone</label>
+              <input type="tel" id="bf-phone" name="phone" placeholder="07xx xxx xxx">
+            </div>
+          </div>
+          <div class="f-row two">
+            <div>
+              <label class="label muted" for="bf-service">Service</label>
+              <select id="bf-service" name="service"></select>
+            </div>
+            <div>
+              <label class="label muted" for="bf-date">Event date</label>
+              <input type="date" id="bf-date" name="date">
+            </div>
+          </div>
+          <div class="f-row">
+            <label class="label muted" for="bf-message">Tell us about the shoot</label>
+            <textarea id="bf-message" name="message" rows="4" placeholder="Location, guest count, deliverables you need..."></textarea>
+          </div>
+
+          <div class="quote-line">
+            <span class="label muted">Estimated starting rate</span>
+            <span class="quote-amount" id="quoteAmount">—</span>
+          </div>
+
+          <button type="submit" class="submit-btn">Send enquiry <span>→</span></button>
+          <p class="form-hint">Opens your email app with everything filled in — nothing is sent until you hit send there.</p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <div class="wrap contact-inner">
+      <div>
+        <h2 class="contact-title">Let's make<br><i>something.</i></h2>
+        <p class="contact-copy">Tell us the date, the vision and the deliverable you need — a gallery, a reel, or a season of content. We'll reply with availability and a quote.</p>
+        <a class="contact-cta" href="mailto:joshlelush@gmail.com?subject=New%20Enquiry%20-%20Lelush%20X">Start an enquiry <span class="arrow">→</span></a>
+      </div>
+      <div class="contact-card">
+        <div class="cline"><span class="k">Phone</span><a href="tel:+254799999039">+254 799 999 039</a></div>
+        <div class="cline"><span class="k">Email</span><a href="mailto:joshlelush@gmail.com">joshlelush@gmail.com</a></div>
+        <div class="cline"><span class="k">Instagram</span><a href="https://instagram.com/lelush.x" target="_blank" rel="noopener">@lelush.x</a></div>
+        <div class="cline"><span class="k">Based in</span><span>Nairobi, Kenya</span></div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="foot-row">
+      <p>© 2026 Lelush X. Photography &amp; Videography, Nairobi.</p>
+      <p>Vol. 01 — Built for the portfolio, made for the pitch.</p>
+    </div>
+  </footer>
+
+</div>
+
+<script>
+  const burger = document.getElementById('burgerBtn');
+  const mNav = document.getElementById('mNav');
+  burger.addEventListener('click', () => {
+    mNav.classList.toggle('open');
+    burger.textContent = mNav.classList.contains('open') ? 'Close' : 'Menu';
+  });
+  mNav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+    mNav.classList.remove('open');
+    burger.textContent = 'Menu';
+  }));
+
+  const RATES = [
+    { name: 'Photography',              price: 15000 },
+    { name: 'Videography',              price: 25000 },
+    { name: 'Events',                   price: 80000 },
+    { name: 'Corporate Events',         price: 40000 },
+    { name: 'Commercial Work',          price: 30000 },
+    { name: 'Social Media Marketing',   price: 20000 }
+  ];
+
+  const fmt = n => 'KES ' + n.toLocaleString('en-KE');
+
+  const rateList = document.getElementById('rateList');
+  const serviceSelect = document.getElementById('bf-service');
+  RATES.forEach((r, i) => {
+    const row = document.createElement('div');
+    row.className = 'rate-row';
+    row.innerHTML = `<span class="rn">${r.name}</span><span class="rp">From ${fmt(r.price)}</span>`;
+    rateList.appendChild(row);
+
+    const opt = document.createElement('option');
+    opt.value = i;
+    opt.textContent = r.name;
+    serviceSelect.appendChild(opt);
+  });
+
+  const quoteAmount = document.getElementById('quoteAmount');
+  function updateQuote(){
+    const r = RATES[serviceSelect.value];
+    quoteAmount.textContent = r ? 'From ' + fmt(r.price) : '—';
+  }
+  serviceSelect.addEventListener('change', updateQuote);
+  updateQuote();
+
+  document.getElementById('bookingForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    const name = document.getElementById('bf-name').value.trim();
+    const email = document.getElementById('bf-email').value.trim();
+    const phone = document.getElementById('bf-phone').value.trim();
+    const service = RATES[serviceSelect.value]?.name || '';
+    const date = document.getElementById('bf-date').value;
+    const message = document.getElementById('bf-message').value.trim();
+    const rate = quoteAmount.textContent;
+
+    const subject = `Booking Enquiry — ${service || 'Lelush X'}`;
+    const body =
+`Name: ${name}
+Email: ${email}
+Phone: ${phone}
+Service: ${service}
+Event date: ${date || 'Not specified'}
+Estimated starting rate: ${rate}
+
+Message:
+${message}`;
+
+    window.location.href = `mailto:joshlelush@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  });
+
+  const buttons = document.querySelectorAll('.filter-btn');
+  const cards = document.querySelectorAll('#grid .card');
+  buttons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      buttons.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const f = btn.dataset.filter;
+      cards.forEach(c => {
+        c.style.display = (f === 'all' || c.dataset.cat === f) ? '' : 'none';
+      });
+    });
+  });
+</script>
+</body>
+</html>
